@@ -1,0 +1,11 @@
+.navbar.navbar-expand-lg.navbar-light.bg-light
+  .container-fluid
+    a.navbar-brand href="#" Jiro
+    button.navbar-toggler type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"
+      span.navbar-toggler-icon
+    #navbarNav.collapse.navbar-collapse
+      ul.navbar-nav.ms-auto
+        li.nav-item
+          / = link_to 'Projects', projects_path, class: 'nav-link'
+        li.nav-item
+          / = link_to 'My Tickets', tickets_path, class: 'nav-link'

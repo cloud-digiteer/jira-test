@@ -1,0 +1,22 @@
+.container
+  h1 = @ticket.title
+  p = @ticket.description
+
+  .ticket-details
+    h3 Details
+    p Status: 
+      = render 'components/status_badge', status: @ticket.status
+    p Priority: 
+      = @ticket.priority.titleize
+    p Assignee: 
+      = @ticket.assigned_to&.name || 'Unassigned'
+
+    = render 'components/assignment_dropdown', ticket: @ticket
+
+  hr
+
+  h3 Comments
+  = turbo_frame_tag dom_id(@ticket, :comments) do
+    = render @ticket.comments
+
+  = render 'comments/form', ticket: @ticket

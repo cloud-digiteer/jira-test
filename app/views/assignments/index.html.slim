@@ -1,0 +1,11 @@
+p style="color: green" = notice
+
+h1 Assignments
+
+#assignments
+  - @assignments.each do |assignment|
+    == render assignment
+    p
+      = link_to "Show this assignment", assignment
+
+= link_to "New assignment", new_assignment_path

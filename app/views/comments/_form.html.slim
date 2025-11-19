@@ -1,0 +1,6 @@
+= form_with model: [@ticket, @comment], data: { turbo_frame: dom_id(@ticket, :comments) } do |f|
+  .mb-3
+    = f.text_area :content, class: 'form-control', rows: 3
+
+  .d-flex.justify-content-end
+    = f.submit 'Add Comment', class: 'btn btn-primary'

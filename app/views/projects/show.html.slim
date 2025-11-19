@@ -1,0 +1,10 @@
+.container
+  h1 = @project.name
+
+  .mb-4
+    = link_to 'Edit Project', edit_project_path(@project), class: 'btn btn-warning'
+    = link_to 'Archive Project', archive_project_path(@project), method: :patch, class: 'btn btn-danger'
+    = link_to 'Back to Projects', projects_path, class: 'btn btn-secondary'
+
+  h3 Tickets
+  = render 'tickets/index', tickets: @project.tickets

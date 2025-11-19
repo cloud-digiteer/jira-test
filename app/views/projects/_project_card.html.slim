@@ -1,0 +1,17 @@
+.card.mb-4
+  .card-body
+    h5.card-title = project.name
+    p.card-text = project.description
+    = link_to 'View Project', project_path(project), class: 'btn btn-primary'
+
+/ app/views/tickets/_ticket_card.html.slim
+.card.mb-4
+  .card-header.text-white.bg-primary
+    = ticket.key
+  .card-body
+    h5.card-title = ticket.title
+    p.card-text = truncate(ticket.description, length: 100)
+    .text-muted
+      | Assigned to:
+      = ticket.assignee ? ticket.assignee.name : 'Unassigned'
+    = link_to 'View Details', project_ticket_path(ticket.project, ticket), class: 'btn btn-outline-primary mt-3'
